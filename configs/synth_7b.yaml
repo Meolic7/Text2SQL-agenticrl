@@ -1,0 +1,24 @@
+inherit: eval.yaml
+
+# Teacher for rejection sampling. Use Qwen2.5-Instruct (natively trained for <tool_call> function calling;
+# Qwen2.5-Coder-Instruct tends to emit ```json fences instead). On A100 80GB you can also override with
+# `model=Qwen/Qwen2.5-14B-Instruct` for an even stronger teacher.
+model: Qwen/Qwen2.5-7B-Instruct
+adapter: null
+
+eval:
+  run_name: synth_7b
+  batch_size: 256
+  gpu_memory_utilization: 0.9
+
+synth:
+  split: spider_train
+  output: ${paths.synth}/sft_trajectories.jsonl
+  seed: 0
+  max_questions: 4000      # questions to try
+  chunk_questions: 250     # resumable unit (one chunk ~ a few minutes on A100)
+  n_samples: 4
+  temperature: 0.7
+  keep_per_question: 1
+  require_execute: true    # only keep trajectories that actually tested SQL with execute_sql
+  target_trajectories: 3000

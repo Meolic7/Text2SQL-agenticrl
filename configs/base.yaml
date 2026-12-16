@@ -1,0 +1,50 @@
+# Shared settings. `root` defaults to /content/drive/MyDrive/text2sql_rl on Colab, ./workdir locally
+# (override with env T2S_ROOT or CLI `root=/some/path`).
+seed: 0
+
+paths:
+  data: ${root}/data
+  ckpt: ${root}/ckpt
+  runs: ${root}/runs
+  synth: ${root}/synth
+
+data:
+  sources:
+    spider:
+      filename: spider_data.zip
+      urls: []
+      # Official Spider 1.0 release (Google Drive). Verify on https://yale-lily.github.io/spider if it fails.
+      gdrive_id: 1403EGqzIDoHMdQF4c9Bkyl7dZLZ5Wt6J
+    bird_dev:
+      filename: bird_dev.zip
+      urls: [https://bird-bench.oss-cn-beijing.aliyuncs.com/dev.zip]
+    bird_train:
+      filename: bird_train.zip
+      urls: [https://bird-bench.oss-cn-beijing.aliyuncs.com/train.zip]
+
+env:
+  max_turns: 6
+  sql_timeout_s: 2.0      # tool-time timeout (protects rollouts from cartesian products)
+  max_rows: 20            # rows shown to the model
+  max_cell_chars: 100
+  sample_rows: 3          # sample rows in describe_table
+  max_obs_chars: 2000
+  schema_mode: compact    # compact: table(col, ...) only; full: types + keys
+
+reward:
+  w_ex: 1.0
+  w_format: 0.1
+  turn_penalty: 0.05
+  free_turns: 4
+  no_submit_penalty: 0.5
+  ex_mode: multiset       # multiset | set (BIRD official uses set)
+  ex_timeout_s: 10.0
+
+lora:
+  r: 64
+  alpha: 128
+  dropout: 0.05
+  target_modules: all-linear
+
+logging:
+  wandb: false

@@ -1,0 +1,18 @@
+inherit: base.yaml
+
+model: Qwen/Qwen2.5-3B-Instruct
+adapter: null             # path to a LoRA adapter dir (SFT or GRPO output), or null for the base model
+
+eval:
+  run_name: eval_base_3b
+  mode: agent             # agent | single_turn
+  splits: [spider_dev, bird_dev]
+  limit: null             # e.g. 200 for a quick check
+  temperature: 0.0
+  top_p: 1.0
+  batch_size: 512         # questions per vLLM batch (each turn is one batched generate call)
+  max_tokens_per_turn: 512
+  max_model_len: 8192
+  gpu_memory_utilization: 0.85
+  max_lora_rank: 64
+  ex_mode: multiset       # used for spider; bird always uses set

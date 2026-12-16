@@ -1,0 +1,9 @@
+inherit: sft_3b.yaml
+
+model: Qwen/Qwen2.5-1.5B-Instruct
+
+sft:
+  output_dir: ${paths.ckpt}/sft_1.5b
+  run_name: sft_1.5b
+  batch_size: 8
+  grad_accum: 2

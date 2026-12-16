@@ -1,0 +1,16 @@
+inherit: grpo_3b.yaml
+
+model: Qwen/Qwen2.5-1.5B-Instruct
+grpo_init_adapter: ${paths.ckpt}/sft_1.5b/final
+grpo_train_file: ${paths.data}/grpo_train_1.5b.jsonl
+
+eval:
+  run_name: filter_1.5b
+
+grpo:
+  output_dir: ${paths.ckpt}/grpo_1.5b
+  run_name: grpo_1.5b
+  learning_rate: 2.0e-6
+# L4 (24GB) fallback: append on the CLI
+#   grpo.num_generations=4 grpo.per_device_train_batch_size=4 grpo.gradient_accumulation_steps=8 \
+#   grpo.vllm_gpu_memory_utilization=0.3 rollout.max_completion_tokens=2048

@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+# Keep local runs out of Git without excluding the data and synth packages.
+/workdir/
+/data/
+/ckpt/
+/runs/
+/synth/
+wandb/
+*.zip
+/repo.tar.gz
+*.sqlite
+!tests/fixtures/*.sqlite
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+*.safetensors

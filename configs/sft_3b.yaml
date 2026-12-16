@@ -1,0 +1,16 @@
+inherit: base.yaml
+
+model: Qwen/Qwen2.5-3B-Instruct
+
+sft:
+  data: ${paths.synth}/sft_trajectories.jsonl
+  output_dir: ${paths.ckpt}/sft_3b
+  run_name: sft_3b
+  max_len: 4096
+  val_ratio: 0.03
+  batch_size: 4
+  grad_accum: 4
+  learning_rate: 1.0e-4
+  epochs: 1
+  warmup_steps: 10
+  save_steps: 100
